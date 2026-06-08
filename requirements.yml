@@ -1,0 +1,8 @@
+---
+roles:
+  - name: arensb.ansible-firefox-profiles
+    src: https://github.com/arensb/ansible-firefox-profiles
+  # - name: itigoag.firefox
+
+# collections:
+#   - name: community.windows

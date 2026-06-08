@@ -1,0 +1,18 @@
+portable_apps:
+  - package: cpu-z.portable
+    exe: cpuz.exe
+    shortcut_name: CPU-Z
+  - package: hwinfo.portable
+    exe: HWiNFO64.exe
+    shortcut_name: HWiNFO64
+
+computer_name: 'home-desktop-001'
+install_directory: C:\apps
+download_directory: C:\downloads
+username: 'username'
+
+# win_zip_apps:
+#   - install_path: fancontrol
+#     url: https://github.com/Rem0o/FanControl.Releases/releases/download/V268/FanControl_268_net_4_8.zip
+#     exe: FanControl.exe
+#     shortcut_name: FanControl

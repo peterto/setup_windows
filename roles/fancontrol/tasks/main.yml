@@ -1,0 +1,36 @@
+---
+- name: Check if FanControl zip already exists
+  ansible.windows.win_stat:
+    path: '{{ download_directory }}\fancontrol.zip'
+  register: fancontrol_zip
+
+- name: Ensure fancontrol directory exists
+  ansible.windows.win_file:
+    path: '{{ install_directory }}\fancontrol'
+    state: directory
+
+- name: Download fancontrol zip
+  ansible.windows.win_get_url:
+    url: https://github.com/Rem0o/FanControl.Releases/releases/download/V268/FanControl_268_net_4_8.zip
+    # url: https://github.com/Rem0o/FanControl.Releases/releases/download/V268/FanControl_268_net_10_0.zip
+    dest: '{{ download_directory }}\fancontrol.zip'
+  when: not fancontrol_zip.stat.exists
+
+- name: Unzip FanControl
+  ansible.windows.win_shell: |
+    Expand-Archive -LiteralPath '{{ download_directory }}\fancontrol.zip' -DestinationPath '{{ install_directory }}\fancontrol' -Force
+
+- name: Ensure FanControl executable exists
+  ansible.windows.win_file:
+    path: '{{ install_directory }}\fancontrol\FanControl.exe'
+    state: file
+  register: fancontrol_executable
+
+- name: Ensure FanControl is in the PATH
+  ansible.windows.win_path:
+    name: PATH
+    elements: '{{ install_directory }}\fancontrol\'
+    scope: user
+    state: present
+  when: fancontrol_executable is succeeded
+  

@@ -1,0 +1,23 @@
+---
+- name: Check if Tailscale installer exists
+  ansible.windows.win_stat:
+    path: '{{ download_directory }}\tailscale-setup-latest.exe'
+  register: tailscale_installer
+
+- name: Download Tailscale installer
+  ansible.windows.win_get_url:
+    url: https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe
+    dest: '{{ download_directory }}\tailscale-setup-latest.exe'
+  when: not tailscale_installer.stat.exists
+
+- name: Check if Tailscale is already installed
+  ansible.windows.win_shell: |
+    $pkg = Get-WmiObject -Class Win32_Product | Where-Object { $_.Name -like 'Tailscale*' }
+    if ($pkg) { 'present' } else { 'absent' }
+  register: tailscale_installed
+  changed_when: false
+
+- name: Install Tailscale
+  ansible.windows.win_shell: |
+    Start-Process -FilePath '{{ download_directory }}\tailscale-setup-latest.exe' -ArgumentList '/quiet' -Wait
+  when: tailscale_installed.stdout.strip() != 'present'

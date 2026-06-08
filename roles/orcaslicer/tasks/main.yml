@@ -1,0 +1,34 @@
+---
+- name: Check if orcaslicer zip already exists
+  ansible.windows.win_stat:
+    path: '{{ download_directory }}\orcaslicer.zip'
+  register: orcaslicer_zip
+
+- name: Download orcaslicer
+  ansible.windows.win_get_url:
+    url: https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.3.2/OrcaSlicer_Windows_V2.3.2_portable.zip
+    dest: '{{ download_directory }}\orcaslicer.zip'
+  when: not orcaslicer_zip.stat.exists
+
+- name: Ensure orcaslicer directory exists
+  ansible.windows.win_file:
+    path: '{{ install_directory }}\orcaslicer'
+    state: directory
+
+- name: Unzip orcaslicer
+  ansible.windows.win_shell: |
+    Expand-Archive -LiteralPath '{{ download_directory }}\orcaslicer.zip' -DestinationPath '{{ install_directory }}\orcaslicer' -Force
+
+- name: Ensure orcaslicer executable exists
+  ansible.windows.win_file:
+    path: '{{ install_directory }}\orcaslicer\orca-slicer.exe'
+    state: file
+  register: orcaslicer_executable
+
+- name: Ensure orcaslicer is in the PATH
+  ansible.windows.win_path:
+    name: PATH
+    elements: '{{ install_directory }}\orcaslicer\'
+    scope: user
+    state: present
+  when: orcaslicer_executable is succeeded

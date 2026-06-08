@@ -1,0 +1,20 @@
+---
+- name: Ensure portable apps are installed
+  chocolatey.chocolatey.win_chocolatey:
+    name: '{{ item.package }}'
+    state: present
+  loop: '{{ portable_apps }}'
+  loop_control:
+    label: '{{ item.package }}'
+  tags: portable_apps
+
+- name: Create shortcuts for portable apps
+  community.windows.win_shortcut:
+    src: '%ChocolateyInstall%\lib\{{ item.package }}\tools\{{ item.exe }}'
+    dest: 'C:\Users\Public\Desktop\{{ item.shortcut_name }}.lnk'
+    icon: '%ChocolateyInstall%\lib\{{ item.package }}\tools\{{ item.exe }}'
+    directory: '%ChocolateyInstall%\lib\{{ item.package }}\tools'
+  loop: '{{ portable_apps }}'
+  loop_control:
+    label: '{{ item.shortcut_name }}'
+  tags: portable_apps

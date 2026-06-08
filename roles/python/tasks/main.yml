@@ -1,0 +1,15 @@
+---
+- name: Install python
+  chocolatey.chocolatey.win_chocolatey:
+    name: python
+    state: present
+    # choco_args:
+      # - --install-directory {{ install_directory }}\python\
+
+- name: Update path to include python
+  ansible.windows.win_path:
+    name: PATH
+    elements: '{{ install_directory }}\python\;{{ install_directory }}\python\Scripts\'
+    scope: machine
+    state: present
+    

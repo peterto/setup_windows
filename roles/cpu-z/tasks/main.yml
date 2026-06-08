@@ -1,0 +1,20 @@
+---
+- name: Ensure cpu-z is installed
+  chocolatey.chocolatey.win_chocolatey:
+    name: cpu-z.portable
+    state: present
+
+- name: Ensure cpu-z shortcut directory exists
+  ansible.windows.win_file:
+    path: '{{ install_directory }}\cpu-z'
+    state: directory
+
+- name: Create shortcut for cpu-z
+  community.windows.win_shortcut:
+    src: '%ChocolateyInstall%\lib\cpu-z.portable\tools\cpuz.exe'
+    dest: 'C:\Users\Public\Desktop\CPU-Z.lnk'
+    icon: '%ChocolateyInstall%\lib\cpu-z.portable\tools\cpuz.exe'
+    directory: '%ChocolateyInstall%\lib\cpu-z.portable\tools'
+  tags: cpu-z
+
+  # ansible-playbook -i inventory main.yml --tags cpu-z -v

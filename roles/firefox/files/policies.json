@@ -1,0 +1,130 @@
+{ "policies": {
+    "AutoFillCreditCards": false,
+    "CrashReportsSubmit": {
+      "ForceAutoSubmit": false
+    },
+    "DisableFirefoxStudies": true,
+    "DisableFormHistory": true,
+    "DisableTelemetry": true,
+    "DontCheckDefaultBrowser": true,
+    "EnableTrackingProtection": true,
+    "ExtensionSettings": {
+        "*": {
+            "installation_mode": "allowed"
+        },
+        "{d634138d-c276-4fc8-924b-40a0ea21d284}": {
+            "installation_mode": "normal_installed",
+            "install_url": "https://addons.mozilla.org/firefox/downloads/latest/1password-x-password-manager/latest.xpi",
+            "private_browsing": "true"
+        },
+        "uBlock0@raymondhill.net": {
+            "installation_mode": "normal_installed",
+            "install_url": "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi",
+            "private_browsing": "true"
+        },
+        "{5b22cb75-8e43-4f2a-bb9b-1da0655ae564}": {
+            "installation_mode": "normal_installed",
+            "install_url": "https://addons.mozilla.org/firefox/downloads/latest/archive-page//latest.xpi",
+            "private_browsing": "true"
+        },
+        "{c5b32a48-5514-4a46-81f2-075ebf3cbc29}": {
+            "installation_mode": "normal_installed",
+            "install_url": "https://addons.mozilla.org/firefox/downloads/latest/bulkurlopener/latest.xpi",
+            "private_browsing": "true"
+        },
+        "{983417c1-dd79-41cc-bd07-301c1a55b126}": {
+            "installation_mode": "normal_installed",
+            "install_url": "https://addons.mozilla.org/firefox/downloads/latest/copy-tabs/latest.xpi",
+            "private_browsing": "true"
+        },
+        "search@kagi.com": {
+            "installation_mode": "normal_installed",
+            "install_url": "https://addons.mozilla.org/firefox/downloads/latest/kagi-search-for-firefox/latest.xpi",
+            "private_browsing": "true"
+        },
+        "leechblockng@proginosko.com": {
+            "installation_mode": "normal_installed",
+            "install_url": "https://addons.mozilla.org/firefox/downloads/latest/leechblock-ng/latest.xpi",
+            "private_browsing": "true"
+        },
+        "7esoorv3@alefvanoon.anonaddy.me": {
+            "installation_mode": "normal_installed",
+            "install_url": "https://addons.mozilla.org/firefox/downloads/latest/libredirect/latest.xpi",
+            "private_browsing": "true"
+        },
+        "{61a05c39-ad45-4086-946f-32adb0a40a9d}": {
+            "installation_mode": "normal_installed",
+            "install_url": "https://addons.mozilla.org/firefox/downloads/latest/linkding-extension/latest.xpi",
+            "private_browsing": "true"
+        },
+        "@testpilot-containers": {
+            "installation_mode": "normal_installed",
+            "install_url": "https://addons.mozilla.org/firefox/downloads/latest/multi-account-containers/latest.xpi",
+            "private_browsing": "true"
+        },
+        "clipper@obsidian.md": {
+            "installation_mode": "normal_installed",
+            "install_url": "https://addons.mozilla.org/firefox/downloads/latest/web-clipper-obsidian/latest.xpi",
+            "private_browsing": "true"
+        },
+        "readeck@readeck.com": {
+            "installation_mode": "normal_installed",
+            "install_url": "https://addons.mozilla.org/firefox/downloads/latest/readeck/latest.xpi",
+            "private_browsing": "true"
+        },
+        "redirector@einaregilsson.com": {
+            "installation_mode": "normal_installed",
+            "install_url": "https://addons.mozilla.org/firefox/downloads/latest/redirector/latest.xpi",
+            "private_browsing": "true"
+        },
+        "{2e5ff8c8-32fe-46d0-9fc8-6b8986621f3c}": {
+            "installation_mode": "normal_installed",
+            "install_url": "https://addons.mozilla.org/firefox/downloads/latest/search_by_image/latest.xpi",
+            "private_browsing": "true"
+        },
+        "{531906d3-e22f-4a6c-a102-8057b88a1a63}": {
+            "installation_mode": "normal_installed",
+            "install_url": "https://addons.mozilla.org/firefox/downloads/latest/single-file/latest.xpi",
+            "private_browsing": "true"
+        },
+        "{aecec67f-0d10-4fa7-b7c7-609a2db280cf}": {
+            "installation_mode": "normal_installed",
+            "install_url": "https://addons.mozilla.org/firefox/downloads/latest/violentmonkey/latest.xpi",
+            "private_browsing": "true"
+        },
+        "{d07ccf11-c0cd-4938-a265-2a4d6ad01189}": {
+            "installation_mode": "normal_installed",
+            "install_url": "https://addons.mozilla.org/firefox/downloads/latest/view-page-archive/latest.xpi",
+            "private_browsing": "true"
+        }
+    },
+    "FirefoxHome": {
+      "Search": true,
+      "TopSites": false,
+      "SponsoredTopSites": false,
+      "Highlights": false,
+      "Pocket": false,
+      "Stories": false,
+      "SponsoredPocket": false,
+      "SponsoredStories": false,
+      "Snippets": false
+    },
+    "FirefoxSuggest": {
+      "WebSuggestions": false,
+      "SponsoredSuggestions": false,
+      "ImproveSuggest": false
+    },
+    "Homepage": {
+      "URL": "about:blank",
+      "StartPage": "previous-session"
+    },
+    "OfferToSaveLogins": false,
+    "OfferToSaveLoginsDefault": false,
+    "SearchSuggestEnabled": false,
+        "SearchEngines": {
+            "Default": "Kagi",
+            "PreventInstalls": false
+    },
+    "SkipTermsOfUse": true
+  }
+}

@@ -1,0 +1,48 @@
+---
+# - name: Setup Profiles and Extensions for Firefox
+#   roles:
+#     # name: arensb.ansible-firefox-profiles
+#     # src:
+#     - role: firefox
+#       profile: peter
+#       addons:
+#         - 1password-x-password-manager
+#         - archive-page
+#         - bulkurlopener
+#         - copy-tabs
+#         - export-tabs-urls-and-titles
+#         - get-tabs-infos
+#         - kagi-search-for-firefox
+#         - libredirect
+#         - linkding-extension
+#         - web-clipper-obsidian
+#         - readeck
+#         - redirector
+#         - single-file
+#         - ublock-origin
+#         - violentmonkey
+#         - web-developer
+#       prefs:
+#         browser.startup.homepage: about:blank
+#         browser.startup.page: 0
+#         browser.tabs.warnOnClose: true
+#         browser.tabs.warnOnCloseOtherTabs: true
+#         browser.tabs.warnOnOpen: true
+
+- name: Ensure Firefox is installed
+  chocolatey.chocolatey.win_chocolatey:
+    name: firefox
+    state: present
+  tags: firefox
+
+- name: Ensure Firefox distribution directory exists
+  ansible.windows.win_file:
+    path: C:\Program Files\Mozilla Firefox\distribution
+    state: directory
+  tags: firefox
+  
+- name: Copy Firefox policies.json
+  ansible.windows.win_copy:
+    src: files/policies.json
+    dest: C:\Program Files\Mozilla Firefox\distribution\policies.json
+  tags: firefox

@@ -1,0 +1,22 @@
+---
+- name: Copy drivers to windows 10 machine
+  ansible.builtin.file:
+    src: DRV_Chipset_AMD_AM5_SZ-TSD_W11_64_V60516221_20240617R.zip
+    dest: c:\drivers\DRV_Chipset_AMD_AM5_SZ-TSD_W11_64_V60516221_20240617R.zip
+    state: file
+
+- name: Unzip drivers
+  ansible.builtin.unarchive:
+    src: c:\drivers\DRV_Chipset_AMD_AM5_SZ-TSD_W11_64_V60516221_20240617R.zip
+    dest: c:\drivers
+    remote_src: no
+
+- name: Install drivers
+  ansible.builtin.win_command:
+    cmd: c:\drivers\DRV_Chipset_AMD_AM5_SZ-TSD_W11_64_V60516221_20240617R\silentinstall.cmd
+
+# - name: Install drivers
+#   ansible.builtin.win_package:
+#     path: c:\drivers\DRV_Chipset_AMD_AM5_SZ-TSD_W11_64_V60516221_20240617R\AMD_Chipset_Software.exe
+#     state: present
+

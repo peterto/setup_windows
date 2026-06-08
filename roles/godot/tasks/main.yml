@@ -1,0 +1,40 @@
+---
+- name: Install .NET sdk 8.0
+  chocolatey.chocolatey.win_chocolatey:
+    name: dotnet-8.0-sdk
+    version: '8.0.420'
+    state: present
+
+- name: Check if Godot Mono zip already exists
+  ansible.windows.win_stat:
+    path: '{{ download_directory }}\godot_mono.zip'
+  register: godot_mono_zip
+
+- name: Ensure godot directory exists
+  ansible.windows.win_file:
+    path: '{{ install_directory }}\godot'
+    state: directory
+
+- name: Download godot mono
+  ansible.windows.win_get_url:
+    url: https://downloads.godotengine.org/?version=4.6.2&flavor=stable&slug=mono_win64.zip&platform=windows.64
+    dest: '{{ download_directory }}\godot_mono.zip'
+  when: not godot_mono_zip.stat.exists
+
+- name: Unzip Godot Mono
+  ansible.windows.win_shell: |
+    Expand-Archive -LiteralPath '{{ download_directory }}\godot_mono.zip' -DestinationPath '{{ install_directory }}\godot' -Force
+
+- name: Ensure Godot Mono executable exists
+  ansible.windows.win_file:
+    path: '{{ install_directory }}\godot\Godot_v4.6.2-stable_mono_win64\Godot_v4.6.2-stable_mono_win64.exe'
+    state: file
+  register: godot_mono_executable
+
+- name: Ensure Godot Mono is in the PATH
+  ansible.windows.win_path:
+    name: PATH
+    elements: '{{ install_directory }}\godot\Godot_v4.6.2-stable_mono_win64\'
+    scope: user
+    state: present
+  when: godot_mono_executable is succeeded

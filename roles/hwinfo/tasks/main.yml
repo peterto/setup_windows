@@ -1,0 +1,22 @@
+---
+- name: Ensure hwinfo is installed
+  chocolatey.chocolatey.win_chocolatey:
+    name: hwinfo.portable
+    state: present
+
+- name: Ensure hwinfo shortcut directory exists
+  ansible.windows.win_file:
+    path: '{{ install_directory }}\hwinfo'
+    state: directory
+
+# https://www.hwinfo.com/files/hwi_846.zip
+
+- name: Create shortcut for hwinfo
+  community.windows.win_shortcut:
+    src: '%ChocolateyInstall%\lib\hwinfo.portable\tools\HWiNFO64.exe'
+    dest: 'C:\Users\Public\Desktop\HWiNFO64.lnk'
+    icon: '%ChocolateyInstall%\lib\hwinfo.portable\tools\HWiNFO64.exe'
+    directory: '%ChocolateyInstall%\lib\hwinfo.portable\tools'
+  tags: hwinfo
+
+# ansible-playbook -i inventory main.yml --tags hwinfo -v

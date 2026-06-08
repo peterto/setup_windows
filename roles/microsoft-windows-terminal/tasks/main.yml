@@ -1,0 +1,59 @@
+# ---
+# - name: Check if Microsoft Windows Terminal setup file already exists
+#   ansible.windows.win_stat:
+#     path: '{{ download_directory }}\Microsoft.WindowsTerminal_1.24.10921.0_8wekyb3d8bbwe.msixbundle'
+#   register: windows_terminal_setup
+
+# - name: Download Microsoft Windows Terminal
+#   ansible.windows.win_get_url:
+#     url: https://github.com/microsoft/terminal/releases/download/v1.24.10921.0/Microsoft.WindowsTerminal_1.24.10921.0_8wekyb3d8bbwe.msixbundle
+#     dest: '{{ download_directory }}\Microsoft.WindowsTerminal_1.24.10921.0_8wekyb3d8bbwe.msixbundle'
+#   when: not windows_terminal_setup.stat.exists
+
+# - name: Check if Microsoft Windows Terminal is already installed
+#   ansible.windows.win_shell: |
+#     $pkg = Get-AppxPackage | Where-Object { $_.Name -like '*Microsoft.WindowsTerminal*' }
+#     if ($pkg) { 'present' } else { 'absent' }
+#   register: windows_terminal_installed
+#   changed_when: false
+
+# - name: Install Microsoft Windows Terminal MSIX bundle
+#   ansible.windows.win_shell: |
+#     Add-AppxPackage -Path '{{ download_directory }}\Microsoft.WindowsTerminal_1.24.10921.0_8wekyb3d8bbwe.msixbundle' -ForceApplicationShutdown
+#   when: windows_terminal_installed.stdout.strip() != 'present'
+
+---
+- name: Check if Windows Terminal zip already exists
+  ansible.windows.win_stat:
+    path: '{{ download_directory }}\windows-terminal.zip'
+  register: windows_terminal_zip
+
+- name: Download Windows Terminal x64 zip
+  ansible.windows.win_get_url:
+    url: https://github.com/microsoft/terminal/releases/download/v1.24.11321.0/Microsoft.WindowsTerminal_1.24.11321.0_x64.zip
+    dest: '{{ download_directory }}\windows-terminal.zip'
+  when: not windows_terminal_zip.stat.exists 
+  # and ansible_facts['ansible_architecture'] == 'x86_64'
+
+- name: Ensure Windows Terminal directory exists
+  ansible.windows.win_file:
+    path: '{{ install_directory }}\windows-terminal'
+    state: directory
+
+- name: Unzip Windows Terminal
+  ansible.windows.win_shell: |
+    Expand-Archive -LiteralPath '{{ download_directory }}\windows-terminal.zip' -DestinationPath '{{ install_directory }}\windows-terminal' -Force
+
+- name: Ensure Windows Terminal executable exists
+  ansible.windows.win_file:
+    path: '{{ install_directory }}\windows-terminal\terminal-1.24.11321.0\wt.exe'
+    state: file
+  register: windows_terminal_executable
+
+- name: Ensure Windows Terminal is in the PATH
+  ansible.windows.win_path:
+    name: PATH
+    elements: '{{ install_directory }}\windows-terminal\terminal-1.24.11321.0\'
+    scope: user
+    state: present
+  when: windows_terminal_executable is succeeded

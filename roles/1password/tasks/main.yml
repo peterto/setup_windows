@@ -1,0 +1,23 @@
+---
+- name: Check if 1Password setup file already exists
+  ansible.windows.win_stat:
+    path: '{{ download_directory }}\1PasswordSetup-latest.msixbundle'
+  register: onepassword_setup
+
+- name: Download 1Password
+  ansible.windows.win_get_url:
+    url: https://downloads.1password.com/win/1PasswordSetup-latest.msixbundle
+    dest: '{{ download_directory }}\1PasswordSetup-latest.msixbundle'
+  when: not onepassword_setup.stat.exists
+
+- name: Check if 1Password is already installed
+  ansible.windows.win_shell: |
+    $pkg = Get-AppxPackage | Where-Object { $_.Name -like '*1Password*' }
+    if ($pkg) { 'present' } else { 'absent' }
+  register: onepassword_installed
+  changed_when: false
+
+- name: Install 1Password MSIX bundle
+  ansible.windows.win_shell: |
+    Add-AppxPackage -Path '{{ download_directory }}\1PasswordSetup-latest.msixbundle' -ForceApplicationShutdown
+  when: onepassword_installed.stdout.strip() != 'present'
